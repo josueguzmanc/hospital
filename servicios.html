@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy-blue: #1e3a8a;
+            --medium-blue: #3b82f6;
+            --light-blue: #60a5fa;
+            --dark-gray: #374151;
+            --medium-gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            color: var(--dark-gray);
+        }
+
+        /* Header y Navegación */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(30, 58, 138, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+        }
+
+        .header-scrolled {
+            padding: 5px 0;
+            background: rgba(30, 58, 138, 0.98);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--white);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            font-size: 36px;
+            animation: pulse 2s infinite;
+            color: var(--light-blue);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 500;
+            position: relative;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--light-blue);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover {
+            color: var(--light-blue);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--medium-blue), var(--light-blue));
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+            background: linear-gradient(135deg, var(--light-blue), var(--medium-blue));
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        /* Hero Section con Galería */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.85), rgba(59, 130, 246, 0.75));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            max-width: 1000px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1.2s ease;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .hero-buttons .btn-primary {
+            background: var(--white);
+            color: var(--navy-blue);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .hero-buttons .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background: var(--light-gray);
+        }
+
+        .hero-buttons .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 15px 35px;
+            border: 2px solid var(--white);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .hero-buttons .btn-secondary:hover {
+            background: var(--white);
+            color: var(--navy-blue);
+            transform: translateY(-3px);
+        }
+
+        /* Indicadores de slides */
+        .slider-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+
+        .slider-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-indicator.active {
+            background: var(--white);
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* Sección de Paquetes */
+        .packages {
+            padding: 100px 5%;
+            background: var(--light-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: var(--navy-blue);
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: var(--medium-gray);
+            margin-bottom: 60px;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .package-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 0;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(30, 58, 138, 0.2);
+        }
+
+        .package-header {
+            background: linear-gradient(135deg, var(--navy-blue), var(--medium-blue));
+            padding: 30px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .package-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .package-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .package-price {
+            font-size: 40px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .package-price span {
+            font-size: 16px;
+            font-weight: normal;
+        }
+
+        .package-body {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .package-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--dark-gray);
+        }
+
+        .package-features li:last-child {
+            border-bottom: none;
+        }
+
+        .package-features i {
+            color: var(--medium-blue);
+            font-size: 18px;
+        }
+
+        .package-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--navy-blue), var(--medium-blue));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .package-button:hover {
+            background: linear-gradient(135deg, var(--medium-blue), var(--navy-blue));
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--light-blue);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-weight: bold;
+            font-size: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Sección de Doctores */
+        .doctors {
+            padding: 100px 5%;
+            background: var(--white);
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .doctor-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(30, 58, 138, 0.2);
+        }
+
+        .doctor-image {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .doctor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .doctor-card:hover .doctor-image img {
+            transform: scale(1.1);
+        }
+
+        .doctor-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(30, 58, 138, 0.9), transparent);
+            padding: 20px;
+            color: var(--white);
+        }
+
+        .doctor-specialty {
+            font-size: 14px;
+            color: var(--light-blue);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .doctor-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .doctor-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--navy-blue);
+            margin-bottom: 8px;
+        }
+
+        .doctor-title {
+            color: var(--medium-gray);
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .doctor-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .doctor-stat {
+            text-align: center;
+        }
+
+        .doctor-stat-number {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--medium-blue);
+        }
+
+        .doctor-stat-label {
+            font-size: 12px;
+            color: var(--medium-gray);
+            margin-top: 5px;
+        }
+
+        .doctor-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .doctor-social a {
+            width: 35px;
+            height: 35px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy-blue);
+            transition: all 0.3s ease;
+        }
+
+        .doctor-social a:hover {
+            background: var(--navy-blue);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* Acerca de Nosotros */
+        .about {
+            padding: 100px 5%;
+            background: var(--light-gray);
+        }
+
+        .about-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: var(--navy-blue);
+        }
+
+        .about-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.15);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--medium-blue);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--medium-gray);
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy-blue);
+            color: white;
+            padding: 60px 5% 20px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+            color: var(--white);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--light-blue);
+            padding-left: 5px;
+        }
+
+        .footer-section p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--medium-blue);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .doctors-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: var(--navy-blue);
+                width: 100%;
+                padding: 30px 5%;
+                gap: 20px;
+                transition: left 0.4s ease;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .cta-button {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .packages-grid,
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .package-price {
+                font-size: 32px;
+            }
+
+            .doctor-image {
+                height: 300px;
+            }
+        }
+        /* CSS para las tarjetas de servicios */
+.servicios-section {
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.servicios-section h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 50px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.servicios-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.servicio-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: translateX(-50px);
+  animation: slideIn 0.6s ease forwards;
+}
+
+.servicio-card:nth-child(1) { animation-delay: 0.1s; }
+.servicio-card:nth-child(2) { animation-delay: 0.2s; }
+.servicio-card:nth-child(3) { animation-delay: 0.3s; }
+.servicio-card:nth-child(4) { animation-delay: 0.4s; }
+.servicio-card:nth-child(5) { animation-delay: 0.5s; }
+
+.servicio-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.servicio-img {
+  width: 280px;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.servicio-card:hover .servicio-img {
+  transform: scale(1.1);
+}
+
+.servicio-content {
+  padding: 30px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.servicio-title {
+  font-size: 1.8rem;
+  color: #2980b9;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.servicio-description {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+.btn-reservar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-self: flex-start;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-reservar:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .servicio-card {
+    flex-direction: column;
+  }
+  
+  .servicio-img {
+    width: 100%;
+    height: 200px;
+  }
+  
+  .servicios-section h2 {
+    font-size: 2rem;
+  }
+  
+  .servicio-title {
+    font-size: 1.5rem;
+  }
+}
+    </style>
+</head>
+
+
+ <!-- Header -->
+    <header id="header">
+        <nav>
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <a href="index.html" style="text-decoration:none; color:inherit;">
+  <span>Hospital Hemodiálisis</span>
+</a>
+
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#inicio">Inicio</a></li>
+                <li><a href="index.html#paquetes">Paquetes</a></li>
+                <li><a href="index.html#doctores">Doctores</a></li>
+                <li><a href="index.html#nosotros">Nosotros</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <a href="https://wa.me/522711312857" class="cta-button" target="_blank">
+            <i class="fas fa-calendar-check"></i> Agendar Cita
+            </a>
+
+        </nav>
+    </header>
+
+ <br>
+
+<div class="servicios-section">
+
+  
+  <div class="servicios-container">
+    
+    <!-- Tarjeta 1: Hemodiálisis -->
+    <div class="servicio-card" id="hemodialisis-card">
+      <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=500&h=300&fit=crop" alt="Hemodiálisis" class="servicio-img">
+      <div class="servicio-content">
+        <div>
+          <h3 class="servicio-title">Hemodiálisis</h3>
+          <p class="servicio-description">
+            Tratamiento especializado de depuración sanguínea con tecnología de última generación. Nuestro equipo médico garantiza atención personalizada y monitoreo constante durante cada sesión.
+          </p>
+        </div>
+        <button class="btn-reservar">Reservar</button>
+      </div>
+    </div>
+
+    <!-- Tarjeta 2: Diálisis Peritoneal -->
+    <div class="servicio-card" id="dialisis-card">
+      <img src="https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=500&h=300&fit=crop" alt="Diálisis Peritoneal" class="servicio-img">
+      <div class="servicio-content">
+        <div>
+          <h3 class="servicio-title">Diálisis Peritoneal</h3>
+          <p class="servicio-description">
+            Opción de tratamiento que permite mayor independencia y flexibilidad. Brindamos capacitación completa y seguimiento continuo para garantizar tu bienestar en casa.
+          </p>
+        </div>
+        <button class="btn-reservar">Reservar</button>
+      </div>
+    </div>
+
+    <!-- Tarjeta 3: Consulta Nefrológica -->
+    <div class="servicio-card" id="nefrologica">
+      <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=500&h=300&fit=crop" alt="Consulta Nefrológica" class="servicio-img">
+      <div class="servicio-content">
+        <div>
+          <h3 class="servicio-title">Consulta Nefrológica</h3>
+          <p class="servicio-description">
+            Evaluación integral con nefrólogos certificados. Diagnóstico preciso y planes de tratamiento personalizados para el cuidado óptimo de tu salud renal.
+          </p>
+        </div>
+        <button class="btn-reservar">Reservar</button>
+      </div>
+    </div>
+
+    <!-- Tarjeta 4: Análisis de Laboratorio -->
+    <div class="servicio-card" id="laboratorio">
+      <img src="https://medlineplus.gov/images/LaboratoryTests_share.jpg" alt="Análisis de Laboratorio" class="servicio-img">
+      <div class="servicio-content">
+        <div>
+          <h3 class="servicio-title">Análisis de Laboratorio</h3>
+          <p class="servicio-description">
+            Estudios clínicos completos con resultados rápidos y confiables. Contamos con equipamiento moderno y personal altamente capacitado para análisis precisos.
+          </p>
+        </div>
+        <button class="btn-reservar">Reservar</button>
+      </div>
+    </div>
+
+    <!-- Tarjeta 5: Nutrición Especializada -->
+    <div class="servicio-card" id="nutricion">
+      <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&h=300&fit=crop" alt="Nutrición Especializada" class="servicio-img">
+      <div class="servicio-content">
+        <div>
+          <h3 class="servicio-title">Nutrición Especializada</h3>
+          <p class="servicio-description">
+            Asesoría nutricional enfocada en pacientes renales. Planes alimenticios personalizados que mejoran tu calidad de vida y complementan tu tratamiento médico.
+          </p>
+        </div>
+        <button class="btn-reservar">Reservar</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+   <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-heartbeat"></i> NefroCare</h3>
+                <p>Tu salud renal en las mejores manos. Tecnología avanzada y atención humana de excelencia.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#inicio"><i class="fas fa-angle-right"></i> Inicio</a></li>
+                    <li><a href="#paquetes"><i class="fas fa-angle-right"></i> Paquetes</a></li>
+                    <li><a href="#doctores"><i class="fas fa-angle-right"></i> Doctores</a></li>
+                    <li><a href="#nosotros"><i class="fas fa-angle-right"></i> Nosotros</a></li>
+                    <li><a href="#servicios"><i class="fas fa-angle-right"></i> Servicios</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="#hemodialisis-card"><i class="fas fa-angle-right"></i> Hemodiálisis</a></li>
+                    <li><a href="#dialisis-card"><i class="fas fa-angle-right"></i> Diálisis Peritoneal</a></li>
+                    <li><a href="#nefrologica"><i class="fas fa-angle-right"></i> Consulta Nefrológica</a></li>
+                    <li><a href="#laboratorio"><i class="fas fa-angle-right"></i> Análisis de Laboratorio</a></li>
+                    <li><a href="#nutricion"><i class="fas fa-angle-right"></i> Nutrición Especializada</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section" id="contacto">
+                <h3>Contacto</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Av. Principal 123, Córdoba, Veracruz</li>
+                    <li><i class="fas fa-phone"></i> (271) 131 28 57</li>
+                    <li><i class="fas fa-envelope"></i> josue33guz@gmail.com</li>
+                    <li><i class="fas fa-clock"></i> Lun-Vie: 7:00 - 20:00 hrs</li>
+                    <li><i class="fas fa-clock"></i> Sáb: 8:00 - 14:00 hrs</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 NefroCare - Centro de Hemodiálisis Premium. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        // Inicializar AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        // Menu toggle para móvil
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Animación del menú hamburguesa
+            const spans = menuToggle.querySelectorAll('span');
+            spans[0].style.transform = navLinks.classList.contains('active') ? 'rotate(45deg) translateY(8px)' : 'rotate(0)';
+            spans[1].style.opacity = navLinks.classList.contains('active') ? '0' : '1';
+            spans[2].style.transform = navLinks.classList.contains('active') ? 'rotate(-45deg) translateY(-8px)' : 'rotate(0)';
+        });
+
+        // Cerrar menú al hacer click en un enlace
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const spans = menuToggle.querySelectorAll('span');
+                spans[0].style.transform = 'rotate(0)';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'rotate(0)';
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = header.offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Slider de imágenes del hero
+        const slides = document.querySelectorAll('.hero-slide');
+        const indicators = document.querySelectorAll('.slider-indicator');
+        let currentSlide = 0;
+        const slideInterval = 5000;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                indicators[i].classList.remove('active');
+            });
+            
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Auto slide
+        let slideTimer = setInterval(nextSlide, slideInterval);
+
+        // Click en indicadores
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                clearInterval(slideTimer);
+                currentSlide = index;
+                showSlide(currentSlide);
+                slideTimer = setInterval(nextSlide, slideInterval);
+            });
+        });
+
+        // Animación de números en estadísticas
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    if (statNumber && !statNumber.classList.contains('animated')) {
+                        const finalNumber = statNumber.textContent;
+                        animateNumber(statNumber, finalNumber);
+                        statNumber.classList.add('animated');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        function animateNumber(element, target) {
+            const number = parseInt(target.replace(/\D/g, ''));
+            const suffix = target.replace(/[0-9]/g, '');
+            const duration = 2000;
+            const increment = number / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= number) {
+                    element.textContent = number + suffix;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + suffix;
+                }
+            }, 16);
+        }
+
+        // Efecto parallax suave en hero
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const scrolled = window.pageYOffset;
+                    const heroContent = document.querySelector('.hero-content');
+                    if (heroContent && scrolled < window.innerHeight) {
+                        heroContent.style.transform = `translateY(${scrolled * 0.5}px)`;
+                        heroContent.style.opacity = 1 - (scrolled / 600);
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Animación de entrada para las tarjetas de paquetes
+        const packageCards = document.querySelectorAll('.package-card');
+        packageCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Efecto hover mejorado para botones de paquetes
+        document.querySelectorAll('.package-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                let ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255,255,255,0.6)';
+                ripple.style.width = ripple.style.height = '100px';
+                ripple.style.left = e.offsetX - 50 + 'px';
+                ripple.style.top = e.offsetY - 50 + 'px';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                ripple.style.pointerEvents = 'none';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Agregar estilos para el efecto ripple
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                from {
+                    transform: scale(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: scale(2);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
